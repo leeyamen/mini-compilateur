@@ -1,0 +1,9 @@
+Algorithme SymboleInconnu
+Variables
+  x : Entier;
+Debut
+  x <- 5;
+  Si x > 0 # Alors
+    Ecrire("Positif");
+  FinSi;
+Fin

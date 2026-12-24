@@ -1,0 +1,8 @@
+Algorithme FinSiAbsent
+Variables
+  note : Entier;
+Debut
+  note <- 12;
+  Si note >= 10 Alors
+    Ecrire("Admis");
+Fin

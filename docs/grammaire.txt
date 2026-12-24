@@ -1,0 +1,82 @@
+====================================================================
+TPE INF325 - LANGAGES FORMELS ET COMPILATION
+PROJET 2 : STRUCTURES CONDITIONNELLES
+SEMAINE 2 : GRAMMAIRE FORMELLE BNF
+====================================================================
+
+1. DEFINITION FORMELLE : G = (N, T, P, S)
+--------------------------------------------------------------------
+S (axiome) :
+  programme
+
+N (non-terminaux) :
+  programme, section_variables, liste_declarations, declaration,
+  liste_ids, type, liste_instructions, instruction, affectation,
+  ecriture, lecture, condition, suite_condition, expr_logique, expr
+
+T (terminaux) :
+  ALGORITHME, VARIABLES, DEBUT, FIN,
+  TYPE_ENTIER, TYPE_REEL, TYPE_CHAINE, TYPE_BOOLEEN,
+  SI, ALORS, SINON_SI, SINON, FIN_SI,
+  ECRIRE, LIRE,
+  ET, OU, NON,
+  AFFECTATION, SUP_EGAL, INF_EGAL, EGAL, DIFF, SUP, INF,
+  PLUS, MOINS, MULT, DIV,
+  PAR_OUV, PAR_FERM, DEUX_POINTS, POINT_VIRGULE, VIRGULE,
+  REEL, ENTIER, CHAINE, IDENTIFIANT
+
+
+2. REGLES DE PRODUCTION P (NOTATION BNF)
+--------------------------------------------------------------------
+programme          ::= ALGORITHME IDENTIFIANT section_variables DEBUT liste_instructions FIN
+section_variables  ::= epsilon | VARIABLES liste_declarations
+liste_declarations ::= declaration | liste_declarations declaration
+declaration        ::= liste_ids DEUX_POINTS type POINT_VIRGULE
+liste_ids          ::= IDENTIFIANT | liste_ids VIRGULE IDENTIFIANT
+type               ::= TYPE_ENTIER | TYPE_REEL | TYPE_CHAINE | TYPE_BOOLEEN
+
+liste_instructions ::= epsilon | liste_instructions instruction
+instruction        ::= affectation POINT_VIRGULE
+                     | ecriture POINT_VIRGULE
+                     | lecture POINT_VIRGULE
+                     | condition POINT_VIRGULE
+
+affectation        ::= IDENTIFIANT AFFECTATION expr
+ecriture           ::= ECRIRE PAR_OUV CHAINE PAR_FERM
+                     | ECRIRE PAR_OUV expr PAR_FERM
+lecture            ::= LIRE PAR_OUV IDENTIFIANT PAR_FERM
+
+condition          ::= SI expr_logique ALORS liste_instructions suite_condition FIN_SI
+suite_condition    ::= epsilon
+                     | SINON liste_instructions
+                     | SINON_SI expr_logique ALORS liste_instructions suite_condition
+
+expr_logique       ::= expr_logique OU expr_logique
+                     | expr_logique ET expr_logique
+                     | NON expr_logique
+                     | PAR_OUV expr_logique PAR_FERM
+                     | expr SUP_EGAL expr | expr INF_EGAL expr | expr EGAL expr
+                     | expr DIFF expr     | expr SUP expr      | expr INF expr
+
+expr               ::= expr PLUS expr | expr MOINS expr
+                     | expr MULT expr | expr DIV expr
+                     | PAR_OUV expr PAR_FERM
+                     | ENTIER | REEL | CHAINE | IDENTIFIANT
+
+
+3. PRIORITES ET ASSOCIATIVITES DES OPERATEURS
+--------------------------------------------------------------------
+(De la priorite la plus faible a la plus forte)
+
+1. %left  OU
+2. %left  ET
+3. %right NON
+4. %left  EGAL DIFF
+5. %left  INF INF_EGAL SUP SUP_EGAL
+6. %left  PLUS MOINS
+7. %left  MULT DIV
+
+Resolution du conflit "dangling else" :
+  Grace au mot-cle explicite de fermeture FIN_SI et a la regle
+  recursive suite_condition, chaque Sinon ou SinonSi est rattaché
+  sans ambiguité au Si englobant.

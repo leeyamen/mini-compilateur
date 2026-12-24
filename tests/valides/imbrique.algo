@@ -1,0 +1,17 @@
+Algorithme Imbrique
+Variables
+  moyenne : Reel;
+  bonus : Entier;
+Debut
+  moyenne <- 14.5;
+  bonus <- 1;
+  Si NON (moyenne < 10) Alors
+    Si moyenne >= 14 OU bonus == 1 Alors
+      Ecrire("Mention Tres Bien");
+    Sinon
+      Ecrire("Admis");
+    FinSi;
+  Sinon
+    Ecrire("Ajourne");
+  FinSi;
+Fin

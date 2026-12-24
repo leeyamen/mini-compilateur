@@ -1,0 +1,9 @@
+Algorithme Affectation
+Variables
+  x : Entier;
+  y : Reel;
+Debut
+  x <- 12;
+  y <- x + 2.5;
+  Ecrire("Calcul termine");
+Fin

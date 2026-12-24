@@ -1,0 +1,8 @@
+Algorithme DoubleDeclaration
+Variables
+  x : Entier;
+  x : Entier;
+Debut
+  x <- 5;
+  Ecrire("Test double declaration");
+Fin

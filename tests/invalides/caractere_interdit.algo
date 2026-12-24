@@ -1,0 +1,7 @@
+Algorithme CaractereInterdit
+Variables
+  note : Entier;
+Debut
+  note @ 10;
+  Ecrire("Test erreur lexicale");
+Fin

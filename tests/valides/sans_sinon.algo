@@ -1,0 +1,9 @@
+Algorithme SansSinon
+Variables
+  age : Entier;
+Debut
+  age <- 20;
+  Si age >= 18 Alors
+    Ecrire("Majeur");
+  FinSi;
+Fin

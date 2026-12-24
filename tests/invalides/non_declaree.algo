@@ -1,0 +1,7 @@
+Algorithme NonDeclaree
+Variables
+  x : Entier;
+Debut
+  score <- 10;
+  Ecrire("Test variable non declaree");
+Fin

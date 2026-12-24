@@ -1,0 +1,7 @@
+Algorithme PointVirguleAbsent
+Variables
+  x : Entier;
+Debut
+  x <- 10
+  Ecrire("Test");
+Fin

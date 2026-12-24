@@ -1,0 +1,9 @@
+Algorithme SinonIsole
+Variables
+  x : Entier;
+Debut
+  x <- 5;
+  Sinon
+    Ecrire("Erreur");
+  FinSi;
+Fin

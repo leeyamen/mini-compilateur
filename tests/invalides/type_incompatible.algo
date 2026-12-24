@@ -1,0 +1,7 @@
+Algorithme TypeIncompatible
+Variables
+  x : Entier;
+Debut
+  x <- "bonjour";
+  Ecrire("Test type incompatible");
+Fin

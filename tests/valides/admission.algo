@@ -1,0 +1,13 @@
+Algorithme Admission
+Variables
+  moyenne : Reel;
+  absence : Entier;
+Debut
+  Si moyenne >= 10 ET absence <= 3 Alors
+    Ecrire("Admis");
+  SinonSi moyenne >= 8 Alors
+    Ecrire("Rattrapage");
+  Sinon
+    Ecrire("Refuse");
+  FinSi;
+Fin
